@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
-from func_test import ob_to_list, add_to_csv
+from func_test import ob_to_list, add_to_csv, get_all_students
 
 app = FastAPI()
 
@@ -24,3 +24,7 @@ def add_student(s: Student):
 @app.get('/')
 def home():
     return {'welcome': 'This is Student Management System.'}
+    
+@app.get('/get_students')
+def get_students():
+    return {'all students': get_all_students()}

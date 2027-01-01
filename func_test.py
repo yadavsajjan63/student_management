@@ -19,3 +19,21 @@ def add_to_csv(l):
         w.writerow(l)
     
 add_to_csv(ob_to_list(st))
+
+def get_all_students():
+    with open('stu_data.csv', 'r') as f:
+        r = csv.reader(f)
+        d = {}
+        for i in r:
+            d[i[0]] = {
+                'stu_id':  i[0],
+                'name': i[1],
+                'department': i[2],
+                'course': i[3],
+                'year': i[4],
+                'div': i[5],
+                'roll_no': i[6]
+            }
+    
+    return d
+get_all_students()
