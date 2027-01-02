@@ -1,7 +1,8 @@
 import csv
 
 def ob_to_list(s):
-    return [s.stu_id, s.name, s.department, s.course, s.year, s.div, s.roll_no]
+    return s.model_dump().values()
+    #return [s.stu_id, s.name, s.department, s.course, s.year, s.div, s.roll_no]
 class stu:
     def __init__(self):
         self.stu_id: int = 101
